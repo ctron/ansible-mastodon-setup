@@ -45,11 +45,11 @@ mastodon_smtp_password: bar-foo
 
 letsencrypt_email: my@domain.org
 
-# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.4 bundle exec rake secret
+# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake secret
 secret_key_base: 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.4 bundle exec rake secret
+# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake secret
 otp_secret: 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-# generate both with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.4 bundle exec rake mastodon:webpush:generate_vapid_key
+# generate both with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake mastodon:webpush:generate_vapid_key
 vapid_private_key: ...
 vapid_public_key: ...
 
@@ -154,8 +154,8 @@ database migrations, which can take up to a few hours on very large servers.
 The playbook pulls the configured images, runs pre-deployment migrations,
 reconciles the Compose stack, and then runs post-deployment migrations.
 
-Mastodon [4.7.4](https://github.com/mastodon/mastodon/releases/tag/v4.7.4)
-includes security fixes. Upgrading from 4.7.3 requires no additional database
-migrations or external dependency changes. The official Docker images include
+Mastodon [4.7.6](https://github.com/mastodon/mastodon/releases/tag/v4.7.6)
+includes critical Ruby security fixes in the Docker images. Upgrading from 4.7.4
+requires no additional database migrations or external dependency changes. The official Docker images include
 the updated Ruby version and compiled assets; the existing playbook pulls the
 new images and recreates the Mastodon services.
