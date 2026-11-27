@@ -59,6 +59,18 @@ mastodon_postgres_password: ...
 
 # Deploy Redis alongside Mastodon in Docker Compose. Defaults to true.
 mastodon_redis_enabled: true
+
+# Optional. Retention (in days) used by the daily tootctl cleanup jobs.
+# Defaults match tootctl's own defaults.
+mastodon_media_retention_days: 7          # cached remote media attachments
+mastodon_profile_retention_days: 7        # cached remote avatars/headers
+mastodon_preview_card_retention_days: 180 # cached link preview cards
+
+# Optional. User agents (case-insensitive regex) that nginx answers with 403.
+mastodon_nginx_blocked_user_agents:
+  - meta-externalagent
+  - meta-webindexer
+  - Reflectionbot
 ~~~
 
 ## Native to Docker migration

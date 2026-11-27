@@ -27,3 +27,15 @@ mastodon_container_uid: "991"
 mastodon_container_gid: "991"
 mastodon_redis_uid: "999"
 mastodon_redis_gid: "999"
+
+# User agents (regex, case-insensitive) that get a 403 from nginx.
+# These crawlers ignore robots.txt and trigger mass re-fetching of remote media via /media_proxy.
+mastodon_nginx_blocked_user_agents:
+  - meta-externalagent
+  - meta-webindexer
+  - Reflectionbot
+
+# Retention (in days) for the daily cleanup jobs. Defaults match tootctl's own defaults.
+mastodon_media_retention_days: 7          # cached remote media attachments
+mastodon_profile_retention_days: 7        # cached remote avatars/headers (--prune-profiles)
+mastodon_preview_card_retention_days: 180 # cached link preview cards

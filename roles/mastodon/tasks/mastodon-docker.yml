@@ -31,18 +31,18 @@
     name: mastodon_media_remove
     special_time: daily
     user: root
-    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl media remove
+    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl media remove --days {{ mastodon_media_retention_days }}
 
 - name: Mastodon cleanup job (prune profiles)
   cron:
     name: mastodon_prune_profiles
     special_time: daily
     user: root
-    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl media remove --prune-profiles
+    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl media remove --prune-profiles --days {{ mastodon_profile_retention_days }}
 
 - name: Mastodon cleanup job (preview_cards remove)
   cron:
     name: mastodon_preview_cards_remove
     special_time: daily
     user: root
-    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl preview_cards remove
+    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl preview_cards remove --days {{ mastodon_preview_card_retention_days }}

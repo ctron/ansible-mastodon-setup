@@ -3,6 +3,13 @@ map $http_upgrade $connection_upgrade {
   ''      close;
 }
 
+map $http_user_agent $mastodon_blocked_bot {
+  default 0;
+{% for ua in mastodon_nginx_blocked_user_agents %}
+  "~*{{ ua }}" 1;
+{% endfor %}
+}
+
 upstream backend {
     server 127.0.0.1:3000 fail_timeout=0;
 }
@@ -54,6 +61,10 @@ server {
   gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript image/svg+xml image/x-icon;
 
   add_header Strict-Transport-Security "max-age=31536000";
+
+  if ($mastodon_blocked_bot) {
+    return 403;
+  }
 
   location / {
     try_files $uri @proxy;
