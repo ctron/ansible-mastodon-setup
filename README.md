@@ -148,6 +148,14 @@ docker compose run --rm web bin/tootctl accounts create \
 
 ## Performing an upgrade
 
+PostgreSQL client tools are available inside the database container; no host
+PostgreSQL client installation is needed for Docker deployments. For example:
+
+```shell
+cd /opt/mastodon
+docker compose exec db psql -U mastodon -d mastodon
+```
+
   * Switch to the new version in `roles/mastodon/defaults/main.yml`
   * And then run the install playbook again
 

@@ -16,7 +16,6 @@
       - docker-compose-v2
       - nginx
       - openssl
-      - postgresql-client
       - python3-docker
       - rsync
       - ufw
