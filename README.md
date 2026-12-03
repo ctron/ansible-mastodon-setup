@@ -45,11 +45,11 @@ mastodon_smtp_password: bar-foo
 
 letsencrypt_email: my@domain.org
 
-# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake secret
+# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v5.0.0 bundle exec rake secret
 secret_key_base: 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake secret
+# generate with: docker run --rm -ti ghcr.io/mastodon/mastodon:v5.0.0 bundle exec rake secret
 otp_secret: 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-# generate both with: docker run --rm -ti ghcr.io/mastodon/mastodon:v4.7.6 bundle exec rake mastodon:webpush:generate_vapid_key
+# generate both with: docker run --rm -ti ghcr.io/mastodon/mastodon:v5.0.0 bundle exec rake mastodon:webpush:generate_vapid_key
 vapid_private_key: ...
 vapid_public_key: ...
 
@@ -166,8 +166,12 @@ database migrations, which can take up to a few hours on very large servers.
 The playbook pulls the configured images, runs pre-deployment migrations,
 reconciles the Compose stack, and then runs post-deployment migrations.
 
-Mastodon [4.7.6](https://github.com/mastodon/mastodon/releases/tag/v4.7.6)
-includes critical Ruby security fixes in the Docker images. Upgrading from 4.7.4
-requires no additional database migrations or external dependency changes. The official Docker images include
-the updated Ruby version and compiled assets; the existing playbook pulls the
-new images and recreates the Mastodon services.
+Mastodon [5.0.0](https://github.com/mastodon/mastodon/releases/tag/v5.0.0)
+requires pre- and post-deployment database migrations and a restart of all
+Mastodon services, including streaming. The existing playbook performs these
+steps. The official Docker images include the required Ruby 4.0, Node 24, and
+compiled assets; the configured Redis 8 meets the new Redis 7.2 minimum.
+If using external Redis, ensure it is version 7.2 or newer before upgrading.
+
+For upgrades from releases older than 4.7, upgrade to 4.7 first if you need
+zero-downtime database migrations, and review the skipped release notes.
