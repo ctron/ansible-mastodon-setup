@@ -26,6 +26,37 @@
   register: mastodon_post_deployment_db_migrate
   changed_when: "'Migrating' in mastodon_post_deployment_db_migrate.stdout or 'migrated' in mastodon_post_deployment_db_migrate.stdout"
 
+- name: List local Docker images
+  command: docker image ls --format {% raw %}'{{.Repository}}:{{.Tag}}'{% endraw %}
+  register: mastodon_docker_images
+  changed_when: false
+  when: mastodon_docker_prune_old_images | bool
+
+- name: Remove old images of the Mastodon stack
+  vars:
+    mastodon_current_images:
+      - "{{ mastodon_image }}"
+      - "{{ mastodon_streaming_image }}"
+      - "{{ mastodon_postgres_image }}"
+      - "{{ mastodon_redis_image }}"
+    mastodon_image_repo_pattern: >-
+      ^({{ mastodon_current_images | map('regex_replace', ':[^:/]+$', '') | map('regex_escape') | join('|') }}):
+  command: docker image rm {{ item }}
+  loop: "{{ mastodon_docker_images.stdout_lines | select('match', mastodon_image_repo_pattern) | reject('in', mastodon_current_images) | list }}"
+  register: mastodon_docker_image_rm
+  # An old tag still used by some other container is kept.
+  failed_when:
+    - mastodon_docker_image_rm.rc != 0
+    - "'conflict' not in mastodon_docker_image_rm.stderr"
+  changed_when: mastodon_docker_image_rm.rc == 0
+  when: mastodon_docker_prune_old_images | bool
+
+- name: Remove dangling Docker images
+  command: docker image prune -f
+  register: mastodon_docker_image_prune
+  changed_when: "'Total reclaimed space: 0B' not in mastodon_docker_image_prune.stdout"
+  when: mastodon_docker_prune_old_images | bool
+
 - name: Mastodon cleanup job (media remove)
   cron:
     name: mastodon_media_remove

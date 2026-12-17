@@ -25,3 +25,24 @@
     name: docker
     enabled: true
     state: started
+
+- name: Create journald drop-in directory
+  file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Limit journal size
+  copy:
+    dest: /etc/systemd/journald.conf.d/size.conf
+    content: |
+      [Journal]
+      SystemMaxUse={{ mastodon_journald_max_use }}
+    mode: "0644"
+  register: mastodon_journald_config
+
+- name: Restart journald for the new size limit
+  service:
+    name: systemd-journald
+    state: restarted
+  when: mastodon_journald_config is changed

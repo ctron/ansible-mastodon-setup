@@ -82,6 +82,13 @@ mastodon_session_retention_period: 31536000
 mastodon_docker_log_max_size: 50m
 mastodon_docker_log_max_file: 5
 
+# Optional. After a deploy, remove older tags of the stack's images and dangling
+# images. Other images on the host are left alone. Defaults to true.
+mastodon_docker_prune_old_images: true
+
+# Optional. Upper limit for the systemd journal on disk. Defaults to 500M.
+mastodon_journald_max_use: 500M
+
 # Optional. Incoming traffic is denied by default, except rate-limited SSH and these TCP ports.
 mastodon_firewall_allowed_tcp_ports:
   - "80"
