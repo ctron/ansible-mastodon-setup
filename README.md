@@ -66,6 +66,27 @@ mastodon_media_retention_days: 7          # cached remote media attachments
 mastodon_profile_retention_days: 7        # cached remote avatars/headers
 mastodon_preview_card_retention_days: 180 # cached link preview cards
 
+# Optional. Weekly maintenance jobs (Sunday 03:00 and 04:00). Both default to true.
+mastodon_accounts_prune_enabled: true     # tootctl accounts prune
+mastodon_statuses_remove_enabled: true    # tootctl statuses remove (database heavy)
+mastodon_status_retention_days: 90        # unreferenced remote statuses
+
+# Optional. Rails log level for web and sidekiq. Defaults to warn.
+mastodon_rails_log_level: warn
+
+# Optional. Retention (in seconds) of IP addresses and sessions. Defaults to one year.
+mastodon_ip_retention_period: 31536000
+mastodon_session_retention_period: 31536000
+
+# Optional. Rotation of container logs.
+mastodon_docker_log_max_size: 50m
+mastodon_docker_log_max_file: 5
+
+# Optional. Incoming traffic is denied by default, except rate-limited SSH and these TCP ports.
+mastodon_firewall_allowed_tcp_ports:
+  - "80"
+  - "443"
+
 # Optional. User agents (case-insensitive regex) that nginx answers with 403.
 mastodon_nginx_blocked_user_agents:
   - meta-externalagent

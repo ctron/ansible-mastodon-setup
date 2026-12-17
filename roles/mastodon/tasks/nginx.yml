@@ -12,6 +12,7 @@
   template:
     src: mastodon.conf.j2
     dest: /etc/nginx/sites-available/mastodon.conf
+  register: mastodon_nginx_config
 
 - name: Check letsencrypt certificate
   stat:
@@ -46,6 +47,17 @@
     name: nginx
     state: started
   when: not letsencrypt_certificate.stat.exists
+
+- name: Test nginx config
+  command: nginx -t
+  changed_when: false
+  when: mastodon_nginx_config is changed
+
+- name: Reload nginx for config changes
+  service:
+    name: nginx
+    state: reloaded
+  when: mastodon_nginx_config is changed
 
 - name: Disable (legacy) LE cron job
   # Is done now by a systemd timer, installed using the certbot package

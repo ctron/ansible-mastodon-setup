@@ -1,8 +1,15 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "{{ mastodon_docker_log_max_size }}"
+    max-file: "{{ mastodon_docker_log_max_file }}"
+
 services:
 {% if mastodon_postgres_enabled | bool %}
   db:
     image: {{ mastodon_postgres_image }}
     restart: unless-stopped
+    logging: *default-logging
     shm_size: 256mb
     environment:
       POSTGRES_DB: mastodon
@@ -25,6 +32,7 @@ services:
   redis:
     image: {{ mastodon_redis_image }}
     restart: unless-stopped
+    logging: *default-logging
     command: redis-server --appendonly yes
     volumes:
       - {{ mastodon_redis_dir }}:/data
@@ -33,6 +41,7 @@ services:
   web:
     image: {{ mastodon_image }}
     restart: unless-stopped
+    logging: *default-logging
     env_file: .env.production
     command: bundle exec puma -C config/puma.rb
     ports:
@@ -54,6 +63,7 @@ services:
   streaming:
     image: {{ mastodon_streaming_image }}
     restart: unless-stopped
+    logging: *default-logging
     env_file: .env.production
     command: node ./streaming/index.js
     healthcheck:
@@ -78,6 +88,7 @@ services:
   sidekiq:
     image: {{ mastodon_image }}
     restart: unless-stopped
+    logging: *default-logging
     env_file: .env.production
     command: bundle exec sidekiq
 {% if mastodon_postgres_enabled | bool or mastodon_redis_enabled | bool %}

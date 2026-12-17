@@ -46,3 +46,23 @@
     special_time: daily
     user: root
     job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl preview_cards remove --days {{ mastodon_preview_card_retention_days }}
+
+- name: Mastodon maintenance job (accounts prune)
+  cron:
+    name: mastodon_accounts_prune
+    weekday: "0"
+    hour: "3"
+    minute: "0"
+    user: root
+    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl accounts prune
+    state: "{{ 'present' if mastodon_accounts_prune_enabled | bool else 'absent' }}"
+
+- name: Mastodon maintenance job (statuses remove)
+  cron:
+    name: mastodon_statuses_remove
+    weekday: "0"
+    hour: "4"
+    minute: "0"
+    user: root
+    job: cd {{ mastodon_compose_dir }} && docker compose run --rm --no-deps web bin/tootctl statuses remove --days {{ mastodon_status_retention_days }}
+    state: "{{ 'present' if mastodon_statuses_remove_enabled | bool else 'absent' }}"

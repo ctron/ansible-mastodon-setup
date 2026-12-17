@@ -39,3 +39,24 @@ mastodon_nginx_blocked_user_agents:
 mastodon_media_retention_days: 7          # cached remote media attachments
 mastodon_profile_retention_days: 7        # cached remote avatars/headers (--prune-profiles)
 mastodon_preview_card_retention_days: 180 # cached link preview cards
+mastodon_status_retention_days: 90        # unreferenced remote statuses (weekly `statuses remove`)
+
+# Weekly maintenance jobs (Sunday night, staggered after the daily jobs).
+mastodon_accounts_prune_enabled: true     # remove remote accounts that never interacted locally
+mastodon_statuses_remove_enabled: true    # remove unreferenced remote statuses (database heavy)
+
+# Rails log level for web and sidekiq (debug, info, warn, error, fatal).
+mastodon_rails_log_level: warn
+
+# Retention (in seconds) of IP addresses and browser sessions. Mastodon's default is one year.
+mastodon_ip_retention_period: 31536000
+mastodon_session_retention_period: 31536000
+
+# Rotation of container logs (json-file driver), per container.
+mastodon_docker_log_max_size: 50m
+mastodon_docker_log_max_file: 5
+
+# Firewall: incoming traffic is denied by default, except SSH (rate limited) and these TCP ports.
+mastodon_firewall_allowed_tcp_ports:
+  - "80"
+  - "443"
